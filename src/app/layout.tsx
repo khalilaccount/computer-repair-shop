@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
+import { KindeProvider } from "@kinde-oss/kinde-auth-nextjs";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -27,7 +28,11 @@ export default function RootLayout({
       <body
         className={`${geistSans.variable} ${geistMono.variable} antialiased`}
       >
-        {children}
+        <KindeProvider>
+          <div className="min-h-screen bg-gradient-to-br from-gray-900 via-gray-800 to-black">
+            {children}
+          </div>
+        </KindeProvider>
       </body>
     </html>
   );
